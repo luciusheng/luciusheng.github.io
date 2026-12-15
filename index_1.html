@@ -1,44 +1,869 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio — GitHub Pages Template</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
-<body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
+<body class="bg-gradient-to-b from-blue-50/70 via-slate-50 to-blue-50/40 text-slate-900 dark:from-slate-950 dark:via-blue-950/30 dark:to-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-blue-50/80 dark:bg-slate-950/85 border-b border-blue-200/80 dark:border-blue-900/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" id="nav-brand" class="font-semibold text-base tracking-tight text-slate-900 dark:text-white truncate">
+        Your Name
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
+        <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-customize" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span>Customize</span>
+        </button>
+        <button id="btn-deploy-guide" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>GitHub Guide</span>
+        </button>
+        <button id="btn-theme" type="button" aria-label="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" id="icon-moon" class="w-4 h-4"></i>
+          <i data-lucide="sun" id="icon-sun" class="w-4 h-4 hidden"></i>
+        </button>
+        <button id="btn-mobile-menu" type="button" aria-label="Open menu" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-1.5 text-slate-700 dark:text-slate-200 mobile-nav-link">About</a>
+      <a href="#projects" class="block py-1.5 text-slate-700 dark:text-slate-200 mobile-nav-link">Projects</a>
+      <a href="#experience" class="block py-1.5 text-slate-700 dark:text-slate-200 mobile-nav-link">Experience</a>
+      <a href="#contact" class="block py-1.5 text-slate-700 dark:text-slate-200 mobile-nav-link">Contact</a>
+      <button id="btn-deploy-guide-mobile" type="button" class="w-full text-left py-1.5 text-blue-600 dark:text-blue-400">GitHub Pages Setup Guide</button>
+    </div>
   </header>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-20">
+
+    <!-- Hero Section -->
+    <section class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-8">
+      <div class="space-y-5 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          <span id="hero-location">City, Country</span>
+        </div>
+        <div class="space-y-2">
+          <h1 id="hero-name" class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Your Name
+          </h1>
+          <p id="hero-role" class="text-lg sm:text-xl font-medium text-blue-600 dark:text-blue-400">
+            Role / Title
+          </p>
+        </div>
+        <p id="hero-bio" class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          Brief introduction about what you build, your areas of focus, and what you are currently exploring. Click "Customize" to fill in your own details and export a ready-to-upload index.html for GitHub Pages.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a id="hero-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-blue-600 text-white dark:bg-blue-500 dark:text-white hover:bg-blue-700 dark:hover:bg-blue-600 shadow-sm shadow-blue-500/20 transition-opacity">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span id="hero-github-label">github.com/username</span>
+          </a>
+          <button id="btn-copy-email" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span id="hero-email-label">you@example.com</span>
+          </button>
+          <a id="hero-linkedin-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Profile Avatar (Upload, URL, or Neutral Placeholder) -->
+      <button id="hero-avatar-btn" type="button" title="Click to add or change your picture" class="group relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shrink-0 overflow-hidden focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <img id="hero-avatar-img" src="" alt="Profile picture" class="hidden w-full h-full object-cover" />
+        <span id="hero-avatar-fallback" class="flex items-center justify-center">
+          <i data-lucide="user" class="w-12 h-12 sm:w-14 sm:h-14 stroke-[1.75]"></i>
+        </span>
+        <span class="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 text-xs font-medium text-white">
+          <i data-lucide="camera" class="w-5 h-5"></i>
+          <span>Add Photo</span>
+        </span>
+      </button>
     </section>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
+    <!-- About & Skills Section -->
+    <section id="about" class="scroll-mt-24 space-y-6">
+      <div class="space-y-1">
+        <h2 class="text-2xl font-bold tracking-tight">Skills &amp; Stack</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Core technologies, tools, and areas of expertise.</p>
+      </div>
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
+    <!-- Projects Section -->
+    <section id="projects" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-2xl font-bold tracking-tight">Featured Projects</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Selected repositories and personal work.</p>
+        </div>
+        <div id="project-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="scroll-mt-24 space-y-6">
+      <div class="space-y-1">
+        <h2 class="text-2xl font-bold tracking-tight">Experience &amp; Education</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Roles, milestones, and academic background.</p>
+      </div>
+      <div id="experience-list" class="space-y-4"></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="scroll-mt-24 rounded-2xl border border-blue-200 dark:border-blue-900/60 bg-gradient-to-br from-blue-50 to-white dark:from-blue-950/40 dark:to-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <h2 class="text-xl font-bold tracking-tight">Get in Touch</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Open to collaborating on projects, open-source work, and new opportunities.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a id="contact-email-btn" href="mailto:you@example.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Email Me</span>
+        </a>
+        <a id="contact-github-btn" href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>GitHub Profile</span>
+        </a>
+      </div>
+    </section>
+
   </main>
 
-  <footer><p>© 2026 Your Name</p></footer>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p id="footer-text">&copy; 2026 Your Name. Built for GitHub Pages.</p>
+  </footer>
+
+  <!-- Customize Slide-Over Drawer -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-xs"></div>
+  <aside id="customize-drawer" class="hidden fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div>
+        <h3 class="font-semibold text-base">Customize Your Site</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Edit fields below, then download index.html for GitHub.</p>
+      </div>
+      <button id="btn-close-drawer" type="button" aria-label="Close editor" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5 text-sm">
+      <div class="space-y-3">
+        <h4 class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Personal Info</h4>
+        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2.5">
+          <label class="block text-xs font-medium">Profile Picture</label>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="inp-avatar-file" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Upload Photo</span>
+            </label>
+            <input id="inp-avatar-file" type="file" accept="image/*" class="hidden" />
+            <button id="btn-use-gh-avatar" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i>
+              <span>Use GitHub Avatar</span>
+            </button>
+            <button id="btn-remove-avatar" type="button" class="text-xs text-rose-500 hover:underline ml-auto">Remove</button>
+          </div>
+          <input id="inp-avatar-url" type="url" placeholder="Or paste an image URL (https://...)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" for="inp-name">Full Name</label>
+          <input id="inp-name" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" for="inp-role">Role / Headline</label>
+          <input id="inp-role" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" for="inp-location">Location</label>
+            <input id="inp-location" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" for="inp-github">GitHub Username</label>
+            <input id="inp-github" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" for="inp-email">Email</label>
+            <input id="inp-email" type="email" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" for="inp-linkedin">LinkedIn URL (optional)</label>
+            <input id="inp-linkedin" type="url" placeholder="https://linkedin.com/in/..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" for="inp-bio">Short Bio</label>
+          <textarea id="inp-bio" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+      </div>
+
+      <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Skills &amp; Stack</h4>
+          <button id="btn-add-skill" type="button" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">+ Add Category</button>
+        </div>
+        <div id="editor-skills-list" class="space-y-3"></div>
+      </div>
+
+      <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Projects</h4>
+          <button id="btn-add-project" type="button" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">+ Add Project</button>
+        </div>
+        <div id="editor-projects-list" class="space-y-3"></div>
+      </div>
+
+      <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between">
+          <h4 class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Experience</h4>
+          <button id="btn-add-exp" type="button" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">+ Add Entry</button>
+        </div>
+        <div id="editor-exp-list" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center gap-2">
+      <button id="btn-download-html" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>Download index.html</span>
+      </button>
+      <button id="btn-reset-data" type="button" class="px-3 py-2.5 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" title="Reset to template defaults">
+        Reset
+      </button>
+    </div>
+  </aside>
+
+  <!-- GitHub Pages Deploy Guide Modal -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">Host on GitHub Pages</h3>
+        <button id="btn-close-guide" type="button" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <ol class="space-y-3 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
+        <li>Click <strong>Customize</strong>, enter your real name, bio, skills, and projects, then click <strong>Download index.html</strong>.</li>
+        <li>On GitHub, create a public repository named <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">&lt;your-username&gt;.github.io</code>.</li>
+        <li>Upload <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">index.html</code> to the repository root (or push via Git).</li>
+        <li>Open <strong>Settings &rarr; Pages</strong>, ensure the source is set to your main branch, and visit <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">https://&lt;your-username&gt;.github.io</code>.</li>
+      </ol>
+      <div class="pt-2 flex justify-end">
+        <button id="btn-close-guide-ok" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-medium shadow-lg fade-in"></div>
+
+  <script>
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'Your Name',
+        role: 'Role / Title',
+        location: 'City, Country',
+        githubUsername: 'your-username',
+        email: 'you@example.com',
+        linkedinUrl: '',
+        avatarUrl: '',
+        bio: 'Brief introduction about what you build, your areas of focus, and what you are currently exploring. Click "Customize" to fill in your own details and export a ready-to-upload index.html for GitHub Pages.'
+      },
+      skills: [
+        { category: 'Languages', items: ['Language 1', 'Language 2', 'Language 3'] },
+        { category: 'Frameworks & Libraries', items: ['Framework 1', 'Framework 2', 'Framework 3'] },
+        { category: 'Tools & Platforms', items: ['Git & GitHub', 'Tool 1', 'Tool 2'] }
+      ],
+      projects: [
+        {
+          id: 'p1',
+          title: 'Project One',
+          description: 'Short summary of what this project does, the problem it solves, and your key contribution.',
+          tags: ['Web', 'Open Source'],
+          repoUrl: 'https://github.com/your-username/project-one',
+          demoUrl: ''
+        },
+        {
+          id: 'p2',
+          title: 'Project Two',
+          description: 'Short summary of a second repository, CLI tool, or application you want to highlight.',
+          tags: ['CLI', 'Automation'],
+          repoUrl: 'https://github.com/your-username/project-two',
+          demoUrl: ''
+        },
+        {
+          id: 'p3',
+          title: 'Project Three',
+          description: 'Short summary of another project, experiment, or case study hosted on GitHub.',
+          tags: ['Web', 'Data'],
+          repoUrl: 'https://github.com/your-username/project-three',
+          demoUrl: ''
+        }
+      ],
+      experience: [
+        {
+          id: 'e1',
+          role: 'Role / Position Title',
+          organization: 'Organization or University',
+          period: 'Year – Present',
+          summary: 'Key responsibilities, coursework, or measurable outcomes.'
+        },
+        {
+          id: 'e2',
+          role: 'Previous Role or Degree',
+          organization: 'Organization or University',
+          period: 'Year – Year',
+          summary: 'Summary of what you built, researched, or achieved.'
+        }
+      ]
+    };
+
+    let state = loadState();
+    let activeTag = 'All';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('gh_portfolio_state');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('gh_portfolio_state', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function renderAll() {
+      const { profile, skills, projects, experience } = state;
+      const ghUser = (profile.githubUsername || 'your-username').replace(/^@/, '');
+      const ghUrl = `https://github.com/${encodeURIComponent(ghUser)}`;
+
+      document.title = `${profile.name} — Portfolio`;
+      document.getElementById('nav-brand').textContent = profile.name;
+      document.getElementById('hero-name').textContent = profile.name;
+      document.getElementById('hero-role').textContent = profile.role;
+      document.getElementById('hero-location').textContent = profile.location;
+      document.getElementById('hero-bio').textContent = profile.bio;
+      document.getElementById('hero-github-link').href = ghUrl;
+      document.getElementById('hero-github-label').textContent = `github.com/${ghUser}`;
+      document.getElementById('hero-email-label').textContent = profile.email;
+      document.getElementById('contact-email-btn').href = `mailto:${profile.email}`;
+      document.getElementById('contact-github-btn').href = ghUrl;
+      document.getElementById('footer-text').textContent = `© ${new Date().getFullYear()} ${profile.name}. Built for GitHub Pages.`;
+
+      const linkedinEl = document.getElementById('hero-linkedin-link');
+      if (profile.linkedinUrl && profile.linkedinUrl.trim()) {
+        linkedinEl.href = profile.linkedinUrl.trim();
+        linkedinEl.classList.remove('hidden');
+      } else {
+        linkedinEl.classList.add('hidden');
+      }
+
+      const avatarImg = document.getElementById('hero-avatar-img');
+      const avatarFallback = document.getElementById('hero-avatar-fallback');
+      if (profile.avatarUrl && profile.avatarUrl.trim()) {
+        avatarImg.src = profile.avatarUrl.trim();
+        avatarImg.classList.remove('hidden');
+        avatarFallback.classList.add('hidden');
+      } else {
+        avatarImg.removeAttribute('src');
+        avatarImg.classList.add('hidden');
+        avatarFallback.classList.remove('hidden');
+      }
+
+      // Render Skills
+      const skillsGrid = document.getElementById('skills-grid');
+      skillsGrid.innerHTML = skills.map(group => `
+        <div class="rounded-2xl border border-blue-100 dark:border-blue-900/50 bg-white dark:bg-slate-900 p-5 shadow-xs shadow-blue-900/5 space-y-3">
+          <h3 class="font-semibold text-sm text-slate-900 dark:text-white">${escapeHtml(group.category)}</h3>
+          <div class="flex flex-wrap gap-2">
+            ${group.items.map(item => `
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-900/50">${escapeHtml(item)}</span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Render Project Filters
+      const allTags = ['All', ...new Set(projects.flatMap(p => p.tags || []))];
+      if (!allTags.includes(activeTag)) activeTag = 'All';
+      const filtersEl = document.getElementById('project-filters');
+      filtersEl.innerHTML = allTags.map(tag => {
+        const active = tag === activeTag;
+        return `<button type="button" data-tag="${escapeHtml(tag)}" class="filter-btn px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+          active
+            ? 'bg-blue-600 text-white'
+            : 'bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
+        }">${escapeHtml(tag)}</button>`;
+      }).join('');
+
+      // Render Projects
+      const filtered = activeTag === 'All'
+        ? projects
+        : projects.filter(p => (p.tags || []).includes(activeTag));
+      const projectsGrid = document.getElementById('projects-grid');
+      projectsGrid.innerHTML = filtered.map(p => `
+        <article class="rounded-2xl border border-blue-100 dark:border-blue-900/50 bg-white dark:bg-slate-900 p-5 shadow-xs shadow-blue-900/5 flex flex-col justify-between gap-4 hover:border-blue-300 dark:hover:border-blue-700 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-semibold text-base text-slate-900 dark:text-white">${escapeHtml(p.title)}</h3>
+              <i data-lucide="folder-git-2" class="w-4 h-4 text-blue-500 shrink-0 mt-1"></i>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(p.description)}</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${(p.tags || []).map(t => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex items-center gap-4 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-medium">
+            <a href="${escapeHtml(p.repoUrl || ghUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+              <span>Source</span>
+            </a>
+            ${p.demoUrl ? `
+              <a href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Live Demo</span>
+              </a>
+            ` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      // Render Experience
+      const expList = document.getElementById('experience-list');
+      expList.innerHTML = experience.map(e => `
+        <div class="rounded-2xl border border-blue-100 dark:border-blue-900/50 bg-white dark:bg-slate-900 p-5 shadow-xs shadow-blue-900/5 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+          <div class="space-y-1">
+            <h3 class="font-semibold text-base text-slate-900 dark:text-white">${escapeHtml(e.role)}</h3>
+            <p class="text-sm font-medium text-blue-600 dark:text-blue-400">${escapeHtml(e.organization)}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 pt-1">${escapeHtml(e.summary)}</p>
+          </div>
+          <span class="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">${escapeHtml(e.period)}</span>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function populateEditor() {
+      const { profile, skills, projects, experience } = state;
+      document.getElementById('inp-name').value = profile.name;
+      document.getElementById('inp-role').value = profile.role;
+      document.getElementById('inp-location').value = profile.location;
+      document.getElementById('inp-github').value = profile.githubUsername;
+      document.getElementById('inp-email').value = profile.email;
+      document.getElementById('inp-linkedin').value = profile.linkedinUrl || '';
+      document.getElementById('inp-avatar-url').value = profile.avatarUrl && !profile.avatarUrl.startsWith('data:') ? profile.avatarUrl : '';
+      document.getElementById('inp-bio').value = profile.bio;
+
+      const skillsEditor = document.getElementById('editor-skills-list');
+      skillsEditor.innerHTML = skills.map((group, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2" data-skill-idx="${idx}">
+          <div class="flex items-center justify-between gap-2">
+            <input data-field="category" type="text" value="${escapeHtml(group.category)}" placeholder="Category (e.g. Languages)" class="skill-inp flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium" />
+            <button type="button" data-remove-skill="${idx}" class="text-xs text-rose-500 hover:underline">Remove</button>
+          </div>
+          <input data-field="items" type="text" value="${escapeHtml((group.items || []).join(', '))}" placeholder="Skills (comma-separated)" class="skill-inp w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+        </div>
+      `).join('');
+
+      const projEditor = document.getElementById('editor-projects-list');
+      projEditor.innerHTML = projects.map((p, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2" data-proj-idx="${idx}">
+          <div class="flex items-center justify-between gap-2">
+            <input data-field="title" type="text" value="${escapeHtml(p.title)}" placeholder="Project Title" class="proj-inp flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium" />
+            <button type="button" data-remove-proj="${idx}" class="text-xs text-rose-500 hover:underline">Remove</button>
+          </div>
+          <textarea data-field="description" rows="2" placeholder="Description" class="proj-inp w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">${escapeHtml(p.description)}</textarea>
+          <input data-field="tags" type="text" value="${escapeHtml((p.tags || []).join(', '))}" placeholder="Tags (comma-separated)" class="proj-inp w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+          <input data-field="repoUrl" type="url" value="${escapeHtml(p.repoUrl)}" placeholder="GitHub Repo URL" class="proj-inp w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+        </div>
+      `).join('');
+
+      const expEditor = document.getElementById('editor-exp-list');
+      expEditor.innerHTML = experience.map((e, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2" data-exp-idx="${idx}">
+          <div class="flex items-center justify-between gap-2">
+            <input data-field="role" type="text" value="${escapeHtml(e.role)}" placeholder="Role / Degree" class="exp-inp flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium" />
+            <button type="button" data-remove-exp="${idx}" class="text-xs text-rose-500 hover:underline">Remove</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input data-field="organization" type="text" value="${escapeHtml(e.organization)}" placeholder="Organization" class="exp-inp px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+            <input data-field="period" type="text" value="${escapeHtml(e.period)}" placeholder="2024 – Present" class="exp-inp px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+          </div>
+          <textarea data-field="summary" rows="2" placeholder="Summary" class="exp-inp w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">${escapeHtml(e.summary)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function openDrawer() {
+      populateEditor();
+      document.getElementById('drawer-backdrop').classList.remove('hidden');
+      document.getElementById('customize-drawer').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').classList.add('hidden');
+      document.getElementById('customize-drawer').classList.add('hidden');
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('icon-moon').classList.toggle('hidden', dark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !dark);
+      try { localStorage.setItem('gh_portfolio_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    // Event Listeners
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    });
+
+    document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    document.getElementById('project-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      activeTag = btn.dataset.tag;
+      renderAll();
+    });
+
+    document.getElementById('btn-copy-email').addEventListener('click', async () => {
+      const email = state.profile.email;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast(`Copied ${email}`);
+    });
+
+    document.getElementById('btn-customize').addEventListener('click', openDrawer);
+    document.getElementById('hero-avatar-btn').addEventListener('click', openDrawer);
+    document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+    document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+
+    const openGuide = () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('guide-modal').classList.remove('hidden');
+    };
+    const closeGuide = () => document.getElementById('guide-modal').classList.add('hidden');
+    document.getElementById('btn-deploy-guide').addEventListener('click', openGuide);
+    document.getElementById('btn-deploy-guide-mobile').addEventListener('click', openGuide);
+    document.getElementById('btn-close-guide').addEventListener('click', closeGuide);
+    document.getElementById('btn-close-guide-ok').addEventListener('click', closeGuide);
+
+    // Live Profile Inputs
+    const profileFields = [
+      ['inp-name', 'name'],
+      ['inp-role', 'role'],
+      ['inp-location', 'location'],
+      ['inp-github', 'githubUsername'],
+      ['inp-email', 'email'],
+      ['inp-linkedin', 'linkedinUrl'],
+      ['inp-avatar-url', 'avatarUrl'],
+      ['inp-bio', 'bio']
+    ];
+    profileFields.forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        state.profile[key] = e.target.value;
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Profile Picture Upload & Quick Actions
+    document.getElementById('inp-avatar-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 512;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          state.profile.avatarUrl = canvas.toDataURL('image/jpeg', 0.88);
+          document.getElementById('inp-avatar-url').value = '';
+          saveState();
+          renderAll();
+          showToast('Profile picture updated');
+        };
+        img.onerror = () => {
+          state.profile.avatarUrl = ev.target.result;
+          saveState();
+          renderAll();
+          showToast('Profile picture updated');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btn-use-gh-avatar').addEventListener('click', () => {
+      const ghUser = (state.profile.githubUsername || '').replace(/^@/, '').trim();
+      if (!ghUser || ghUser === 'your-username') {
+        showToast('Enter your GitHub username first');
+        return;
+      }
+      const url = `https://github.com/${encodeURIComponent(ghUser)}.png`;
+      state.profile.avatarUrl = url;
+      document.getElementById('inp-avatar-url').value = url;
+      saveState();
+      renderAll();
+      showToast('Using your GitHub profile picture');
+    });
+
+    document.getElementById('btn-remove-avatar').addEventListener('click', () => {
+      state.profile.avatarUrl = '';
+      document.getElementById('inp-avatar-url').value = '';
+      document.getElementById('inp-avatar-file').value = '';
+      saveState();
+      renderAll();
+      showToast('Profile picture removed');
+    });
+
+    // Dynamic Skills & Stack Editor
+    document.getElementById('editor-skills-list').addEventListener('input', (e) => {
+      const card = e.target.closest('[data-skill-idx]');
+      if (!card) return;
+      const idx = Number(card.dataset.skillIdx);
+      const field = e.target.dataset.field;
+      if (field === 'items') {
+        state.skills[idx].items = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
+      } else {
+        state.skills[idx][field] = e.target.value;
+      }
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('editor-skills-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-skill]');
+      if (!btn) return;
+      state.skills.splice(Number(btn.dataset.removeSkill), 1);
+      saveState();
+      populateEditor();
+      renderAll();
+    });
+
+    document.getElementById('btn-add-skill').addEventListener('click', () => {
+      state.skills.push({
+        category: 'New Category',
+        items: ['Skill 1', 'Skill 2']
+      });
+      saveState();
+      populateEditor();
+      renderAll();
+    });
+
+    // Dynamic Project Editor
+    document.getElementById('editor-projects-list').addEventListener('input', (e) => {
+      const card = e.target.closest('[data-proj-idx]');
+      if (!card) return;
+      const idx = Number(card.dataset.projIdx);
+      const field = e.target.dataset.field;
+      if (field === 'tags') {
+        state.projects[idx].tags = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
+      } else {
+        state.projects[idx][field] = e.target.value;
+      }
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('editor-projects-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-proj]');
+      if (!btn) return;
+      state.projects.splice(Number(btn.dataset.removeProj), 1);
+      saveState();
+      populateEditor();
+      renderAll();
+    });
+
+    document.getElementById('btn-add-project').addEventListener('click', () => {
+      state.projects.push({
+        id: 'p' + Date.now(),
+        title: 'New Project',
+        description: 'Project summary.',
+        tags: ['GitHub'],
+        repoUrl: `https://github.com/${state.profile.githubUsername || 'your-username'}`,
+        demoUrl: ''
+      });
+      saveState();
+      populateEditor();
+      renderAll();
+    });
+
+    // Dynamic Experience Editor
+    document.getElementById('editor-exp-list').addEventListener('input', (e) => {
+      const card = e.target.closest('[data-exp-idx]');
+      if (!card) return;
+      const idx = Number(card.dataset.expIdx);
+      state.experience[idx][e.target.dataset.field] = e.target.value;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('editor-exp-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-exp]');
+      if (!btn) return;
+      state.experience.splice(Number(btn.dataset.removeExp), 1);
+      saveState();
+      populateEditor();
+      renderAll();
+    });
+
+    document.getElementById('btn-add-exp').addEventListener('click', () => {
+      state.experience.unshift({
+        id: 'e' + Date.now(),
+        role: 'New Role',
+        organization: 'Organization',
+        period: '2026 – Present',
+        summary: 'Summary of your work.'
+      });
+      saveState();
+      populateEditor();
+      renderAll();
+    });
+
+    document.getElementById('btn-reset-data').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      populateEditor();
+      renderAll();
+      showToast('Template reset to defaults');
+    });
+
+    // Download Standalone index.html with current state baked in
+    document.getElementById('btn-download-html').addEventListener('click', () => {
+      const clone = document.documentElement.cloneNode(true);
+      const drawer = clone.querySelector('#customize-drawer');
+      const backdrop = clone.querySelector('#drawer-backdrop');
+      const modal = clone.querySelector('#guide-modal');
+      if (drawer) drawer.classList.add('hidden');
+      if (backdrop) backdrop.classList.add('hidden');
+      if (modal) modal.classList.add('hidden');
+
+      const serialized = JSON.stringify(state).replace(/<\/script/gi, '<\\/script');
+      const scripts = clone.querySelectorAll('script');
+      const mainScript = scripts[scripts.length - 1];
+      if (mainScript) {
+        mainScript.textContent = mainScript.textContent.replace(
+          /const DEFAULT_STATE = \{[\s\S]*?\n    \};/,
+          `const DEFAULT_STATE = ${serialized};`
+        );
+      }
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded index.html');
+    });
+
+    // Initialize Theme & Render
+    try {
+      const savedTheme = localStorage.getItem('gh_portfolio_theme');
+      if (savedTheme === 'dark') applyTheme(true);
+    } catch (e) {}
+    renderAll();
+  </script>
 </body>
 </html>
